@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nimesh Jain • Bansal College Memories (Anime Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge">NJ</div>
+        <div class="brand-text">
+          <strong>Nimesh Jain</strong>
+          <span>Bansal College • Anime Archive</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#canteen">Bansal Canteen</a></li>
+        <li><a href="#episodes">Anime Chapters</a></li>
+        <li><a href="#memories">Memory Wall</a></li>
+        <li><a href="#vibe-blueprint">Vibe Coding</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="music-toggle" class="pill-btn" type="button" title="Toggle Anime Music Player">
+          <span id="music-icon">🎵</span>
+          <span id="music-label">Music: Off</span>
+        </button>
+        <button id="sakura-toggle" class="pill-btn active" type="button" title="Toggle Sakura Petals">
+          <span>🌸</span>
+          <span id="sakura-label">Sakura: On</span>
+        </button>
+        <button id="maximize-toggle" class="pill-btn" type="button" title="Maximize Fullscreen & Cinema Width">
+          <span>⛶</span>
+          <span id="maximize-label">Maximize</span>
+        </button>
+        <button id="open-add-modal" class="pill-btn active" type="button">
+          <span>＋ Add Memory</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-frame">
+        <img
+          src="assets/anime-campus-hero.jpg"
+          alt="Anime illustration of Bansal college campus at golden hour"
+          class="hero-bg"
+        />
+        <div class="hero-overlay"></div>
+
+        <div class="hero-top-hud">
+          <div class="hud-chip">
+            <span class="hud-dot"></span>
+            <span>LOCALHOST ARCHIVE • CURATED BY <strong>NIMESH JAIN</strong></span>
+          </div>
+          <div class="hud-chip">
+            <span>🎬 SEASON 01–04 • BANSAL COLLEGE</span>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-jp">GOLDEN DAYS ARCHIVE — BATCH MEMORIES BY NIMESH JAIN</p>
+          <h1 class="hero-title">
+            Bansal College <span class="gradient-text">Anime Memories</span>
+          </h1>
+          <p class="hero-desc">
+            Every chai break at the Bansal Canteen, every late-night vibe coding sprint, and every golden-hour walk across campus — transformed into an interactive Makoto Shinkai-inspired anime chronicle for <strong>Nimesh Jain</strong> &amp; the batch.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#canteen" class="btn-primary">✨ See Bansal Canteen Anime Transform</a>
+            <a href="#memories" class="btn-secondary">📸 Explore Memory Wall</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>Nimesh Jain</strong>
+              <span>Archive Creator</span>
+            </div>
+            <div class="stat-item">
+              <strong>Bansal Canteen</strong>
+              <span>Real Photo + Anime Remix</span>
+            </div>
+            <div class="stat-item">
+              <strong id="memory-count">13 Memories</strong>
+              <span>Saved on Localhost</span>
+            </div>
+            <div class="stat-item">
+              <strong>4 Phases</strong>
+              <span>Vibe Coding Blueprint</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANSAL CANTEEN REAL VS ANIME SLIDER -->
+    <section id="canteen" class="section">
+      <div class="section-header">
+        <div>
+          <span class="ep-tag">🍱 EPISODE SPECIAL • REALITY TO ANIME</span>
+          <h2 class="section-title">Bansal Campus: Real Photo ↔ Anime Universe</h2>
+          <p class="section-subtitle">
+            Switch between your real <strong>Bansal Canteen</strong> and <strong>Bansal Auditorium</strong> photos and drag the glowing sakura slider to see their anime slice-of-life transformations.
+          </p>
+        </div>
+        <div class="mode-switch" id="scene-switch">
+          <button class="pill-btn active" type="button" data-scene="canteen">🍱 Bansal Canteen</button>
+          <button class="pill-btn" type="button" data-scene="auditorium">🎭 Bansal Auditorium</button>
+        </div>
+      </div>
+
+      <div class="canteen-showcase">
+        <div class="compare-card" id="compare-card">
+          <img
+            id="compare-real-img"
+            src="assets/real-bansal-canteen.webp"
+            alt="Original real photograph of Bansal Canteen"
+            class="compare-img"
+          />
+          <div class="compare-anime-wrap" id="compare-anime-wrap">
+            <img
+              id="compare-anime-img"
+              src="assets/anime-bansal-canteen.jpg"
+              alt="Anime reimagining of Bansal Canteen"
+              class="compare-img"
+            />
+          </div>
+
+          <div class="compare-divider" id="compare-divider"></div>
+          <div class="compare-handle" id="compare-handle">⇄</div>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="52"
+            aria-label="Slide between real Bansal photo and anime version"
+            class="compare-range"
+            id="compare-range"
+          />
+
+          <span class="compare-badge left">📷 Real Bansal Photo</span>
+          <span class="compare-badge right">🌸 Anime Edition</span>
+        </div>
+
+        <div class="canteen-story-box">
+          <span class="ep-tag" id="scene-tag">📍 BANSAL CANTEEN • FAVORITE HANGOUT</span>
+          <h3 id="scene-title">Steel Stools, Blazers &amp; Endless Stories</h3>
+          <p id="scene-desc">
+            Right under the green <strong>Bansal Canteen</strong> sign, between lectures and lab submissions, this is where Nimesh Jain and friends turned 15-minute breaks into unforgettable core memories.
+          </p>
+          <div class="quote-pill" id="scene-quote">
+            “Same steel tables, same counter window — just seen through the warm golden lens of anime nostalgia.”
+          </div>
+          <div class="mode-switch" id="split-presets">
+            <button class="pill-btn" type="button" data-split="0">100% Anime</button>
+            <button class="pill-btn active" type="button" data-split="52">50/50 Split</button>
+            <button class="pill-btn" type="button" data-split="100">100% Real Photo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIME CHAPTERS / EPISODES -->
+    <section id="episodes" class="section">
+      <div class="section-header">
+        <div>
+          <span class="ep-tag">🎞️ SEASONS OF BANSAL</span>
+          <h2 class="section-title">Anime Memory Chapters</h2>
+          <p class="section-subtitle">
+            Click any chapter frame to open Cinema Lightbox Mode with full-screen artwork.
+          </p>
+        </div>
+      </div>
+
+      <div class="episodes-grid">
+        <article class="episode-card">
+          <div class="episode-media" data-lightbox="assets/anime-campus-hero.jpg" data-title="EP. 01 — Golden Hour at Bansal Gate" data-desc="First semester nerves turning into lifelong friendships across the Bansal campus courtyard.">
+            <img src="assets/anime-campus-hero.jpg" alt="Anime Bansal campus courtyard at sunset" />
+            <span class="episode-num">EP. 01 • OPENING</span>
+          </div>
+          <div class="episode-body">
+            <div class="episode-meta">CAMPUS COURTYARD • SUNSET ARC</div>
+            <h3>First Steps &amp; Golden Hour Walks</h3>
+            <p>Backpacks heavy with notebooks, skies painted coral and indigo, and the feeling that every semester ahead was a new anime season.</p>
+          </div>
+        </article>
+
+        <article class="episode-card">
+          <div class="episode-media" data-lightbox="assets/anime-bansal-canteen.jpg" data-title="EP. 02 — Afternoon Break at Bansal Canteen" data-desc="Samosas, chai, blazer pockets, and loud laughter at the stainless-steel tables.">
+            <img src="assets/anime-bansal-canteen.jpg" alt="Anime Bansal Canteen scene" />
+            <span class="episode-num">EP. 02 • CANTEEN</span>
+          </div>
+          <div class="episode-body">
+            <div class="episode-meta">BANSAL CANTEEN • SLICE OF LIFE</div>
+            <h3>Steel Stools &amp; Chai Debates</h3>
+            <p>Standing in line at the canteen counter while someone saves seats on the steel stools — the real heart of college life.</p>
+          </div>
+        </article>
+
+        <article class="episode-card">
+          <div class="episode-media" data-lightbox="assets/anime-vibe-coding.jpg" data-title="EP. 03 — Midnight Vibe Coding Sprint" data-desc="Debugging together under desk lamps, steaming chai, and shipping ideas before sunrise.">
+            <img src="assets/anime-vibe-coding.jpg" alt="Anime students vibe coding together at night" />
+            <span class="episode-num">EP. 03 • LAB &amp; CODE</span>
+          </div>
+          <div class="episode-body">
+            <div class="episode-meta">VIBE CODING • HACKATHON NIGHT</div>
+            <h3>Chai, Lo-Fi &amp; Late-Night Commits</h3>
+            <p>Where Nimesh Jain &amp; squad turned wild ideas into working localhost builds — fueled by playlists, sticky notes, and sheer momentum.</p>
+          </div>
+        </article>
+
+        <article class="episode-card">
+          <div class="episode-media" data-lightbox="assets/anime-batch-farewell.jpg" data-title="EP. 04 — Starlight Batch Farewell" data-desc="Blazers, polaroids, string lights, and a promise to never forget our Bansal days.">
+            <img src="assets/anime-batch-farewell.jpg" alt="Anime college batch farewell under string lights" />
+            <span class="episode-num">EP. 04 • FINALE</span>
+          </div>
+          <div class="episode-body">
+            <div class="episode-meta">ROOFTOP FAREWELL • BATCH MEMORIES</div>
+            <h3>Polaroids Under Twilight Lights</h3>
+            <p>One last group selfie in college blazers as string lights glow overhead — freezing the whole batch in one unforgettable frame.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE POLAROID MEMORY WALL -->
+    <section id="memories" class="section">
+      <div class="section-header">
+        <div>
+          <span class="ep-tag">📸 INTERACTIVE SCRAPBOOK</span>
+          <h2 class="section-title">Nimesh Jain’s Polaroid Memory Wall</h2>
+          <p class="section-subtitle">
+            Filter memories by vibe, hype or repost your favorites, or add and delete Bansal photos directly on your scrapbook.
+          </p>
+        </div>
+
+        <div class="wall-actions">
+          <button class="pill-btn active" id="wall-add-btn" type="button">＋ Add Memory</button>
+          <button class="pill-btn wall-delete-toggle" id="wall-delete-mode-btn" type="button" title="Toggle highlight on Delete buttons">🗑️ Delete Memory</button>
+          <button class="pill-btn" id="wall-restore-btn" type="button" title="Restore deleted default memories">↺ Restore Default</button>
+        </div>
+
+        <div class="filter-bar" id="filter-bar">
+          <button class="pill-btn active" type="button" data-filter="all">All</button>
+          <button class="pill-btn" type="button" data-filter="hyped">⚡ Most Hyped</button>
+          <button class="pill-btn" type="button" data-filter="reposted">🔁 Reposted</button>
+          <button class="pill-btn" type="button" data-filter="canteen">Bansal Canteen</button>
+          <button class="pill-btn" type="button" data-filter="auditorium">Auditorium</button>
+          <button class="pill-btn" type="button" data-filter="fest">Fest Night</button>
+          <button class="pill-btn" type="button" data-filter="bus">Bus Ride</button>
+          <button class="pill-btn" type="button" data-filter="campus">Campus</button>
+          <button class="pill-btn" type="button" data-filter="coding">Vibe Coding</button>
+          <button class="pill-btn" type="button" data-filter="farewell">Farewell</button>
+          <button class="pill-btn" type="button" data-filter="custom">Uploaded</button>
+        </div>
+      </div>
+
+      <div class="memory-grid" id="memory-grid"></div>
+    </section>
+
+    <!-- VIBE CODING 4-PHASE BLUEPRINT (FROM BATCH MEMORIES PDF) -->
+    <section id="vibe-blueprint" class="section">
+      <div class="section-header">
+        <div>
+          <span class="ep-tag">⚡ VIBE CODING SDLC • BATCH MEMORIES</span>
+          <h2 class="section-title">How We Vibe-Coded This Archive</h2>
+          <p class="section-subtitle">
+            Inspired by the 4-Phase Batch Memories framework — taking an idea from Discovery to a live localhost anime experience.
+          </p>
+        </div>
+      </div>
+
+      <div class="phases-grid">
+        <div class="phase-card">
+          <div class="phase-label">Phase 1</div>
+          <h3>Discovery &amp; Strategy</h3>
+          <ul class="phase-steps">
+            <li><span class="step-num">1</span> Idea: Anime Bansal memories</li>
+            <li><span class="step-num">2</span> Research: Real photo + Shinkai mood</li>
+            <li><span class="step-num">3</span> User: Nimesh Jain &amp; Batch</li>
+            <li><span class="step-num">4</span> PRD: Gallery, slider &amp; upload</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-label">Phase 2</div>
+          <h3>Foundation &amp; Design</h3>
+          <ul class="phase-steps">
+            <li><span class="step-num">5</span> Stack: HTML5, CSS3, JS &amp; Python</li>
+            <li><span class="step-num">6</span> Architecture: Localhost + LocalStorage</li>
+            <li><span class="step-num">7</span> Design: Twilight sakura UI &amp; AI art</li>
+            <li><span class="step-num">8</span> Rules: Fast, zero-dependency</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-label">Phase 3</div>
+          <h3>Build &amp; Verify</h3>
+          <ul class="phase-steps">
+            <li><span class="step-num">10</span> Setup: Bansal project folder</li>
+            <li><span class="step-num">11</span> Dev: Slider, sakura &amp; lightbox</li>
+            <li><span class="step-num">12</span> Testing: Local HTTP probe</li>
+            <li><span class="step-num">14</span> Review: Responsive anime polish</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-label">Phase 4</div>
+          <h3>Release &amp; Evolve</h3>
+          <ul class="phase-steps">
+            <li><span class="step-num">15</span> Preview: Live on localhost:5500</li>
+            <li><span class="step-num">16</span> QA: Upload &amp; filter checks</li>
+            <li><span class="step-num">17</span> Deploy: Ready to share with batch</li>
+            <li><span class="step-num">18</span> Evolve: Add your own photos!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-sig">🌸 Nimesh Jain • Bansal College Anime Memories</div>
+      <p class="footer-sub">
+        Built with Vibe Coding on Localhost • Real Bansal Canteen photo + custom anime illustrations
+      </p>
+    </div>
+  </footer>
+
+  <!-- ADD MEMORY MODAL -->
+  <div class="modal-backdrop" id="add-modal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>✨ Add a Bansal College Memory</h3>
+        <button class="close-btn" id="close-add-modal" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="memory-form">
+        <div class="form-group">
+          <label for="mem-title">Memory Title</label>
+          <input id="mem-title" type="text" placeholder="e.g., Rainy Day Chai Outside Bansal Block B" required />
+        </div>
+        <div class="form-group">
+          <label for="mem-category">Chapter / Tag</label>
+          <select id="mem-category">
+            <option value="canteen">Bansal Canteen</option>
+            <option value="auditorium">Auditorium</option>
+            <option value="fest">Fest Night</option>
+            <option value="bus">Bus Ride</option>
+            <option value="campus">Campus</option>
+            <option value="coding">Vibe Coding</option>
+            <option value="farewell">Farewell</option>
+            <option value="custom" selected>Uploaded / Custom</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mem-author">Added By</label>
+          <input id="mem-author" type="text" value="Nimesh Jain" required />
+        </div>
+        <div class="form-group">
+          <label for="mem-caption">Story / Quote</label>
+          <textarea id="mem-caption" placeholder="Write the memory behind this moment..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="mem-photo">Upload Photo (optional — uses anime campus art if empty)</label>
+          <input id="mem-photo" type="file" accept="image/*" />
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+          🌸 Save to Memory Wall
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CINEMA LIGHTBOX -->
+  <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true">
+    <div class="modal-box lightbox-box" id="lightbox-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="lightbox-title">Memory Frame</h3>
+          <p id="lightbox-desc" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;"></p>
+        </div>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <button class="pill-btn" id="lightbox-max-btn" type="button" title="Maximize photo">⛶ Max View</button>
+          <button class="close-btn" id="close-lightbox" type="button" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Expanded memory preview" />
+    </div>
+  </div>
+
+  <!-- FLOATING ANIME MUSIC DOCK -->
+  <aside class="music-dock" id="music-dock" aria-label="Anime Music Player">
+    <button class="dock-play-btn" id="dock-play-btn" type="button" title="Play / Pause Music">▶</button>
+    <div class="dock-info">
+      <div class="dock-top">
+        <select id="track-select" class="track-select" aria-label="Select anime music track">
+          <option value="sakura">🌸 Sakura Sunset Lo-Fi</option>
+          <option value="canteen">☕ Bansal Canteen Rain</option>
+          <option value="coding">⚡ Midnight Vibe Coding</option>
+        </select>
+        <div class="eq-bars" id="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="dock-controls">
+        <span class="vol-icon">🔊</span>
+        <input id="volume-slider" type="range" min="0" max="100" value="85" aria-label="Music volume" />
+        <button id="max-vibe-btn" class="max-vibe-btn" type="button" title="Max volume, max sakura & fullscreen">MAX</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

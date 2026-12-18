@@ -1,5 +1,94 @@
-// Curated anime & real Bansal memories + Python `/api/photos`, `/api/upload`, and `/api/react` integration
+// Curated anime & real Bansal memories + Python `/api/*` with automatic static-host (Netlify) localStorage fallback
 const STATE_KEY = 'nimeshjain_bansal_user_state_v2';
+const LOCAL_CUSTOM_KEY = 'nimeshjain_bansal_local_custom_v1';
+const LOCAL_DELETED_KEY = 'nimeshjain_bansal_local_deleted_v1';
+
+const STATIC_BANSAL_PHOTOS = [
+  {
+    id: 'py-IMG-20261212-WA0022',
+    title: 'BGI Campus Ground • NSS Session',
+    category: 'campus',
+    tagLabel: 'BANSAL CAMPUS • KOKTA',
+    author: 'Nimesh Jain',
+    image: 'assets/bansal-photos/IMG-20261212-WA0022.jpg',
+    caption: 'Bansal Group of Institutes (Kokta, Bhopal) lawn gathering in tracksuits on 12 Dec 2026.',
+    likes: 35,
+    hypes: 110,
+    reposts: 8
+  },
+  {
+    id: 'py-IMG-20261217-WA0008',
+    title: 'Bansal Auditorium Seminar',
+    category: 'auditorium',
+    tagLabel: 'REAL PHOTO • AUDITORIUM',
+    author: 'Nimesh Jain',
+    image: 'assets/bansal-photos/IMG-20261217-WA0008.jpg',
+    caption: 'Full-house student session inside the Bansal Auditorium in navy blazers and blue shirts.',
+    likes: 35,
+    hypes: 130,
+    reposts: 10
+  },
+  {
+    id: 'py-IMG-20261208-WA0025',
+    title: 'Fest Night • Main Stage Squad',
+    category: 'fest',
+    tagLabel: 'FEST NIGHT • BANSAL',
+    author: 'Nimesh Jain',
+    image: 'assets/bansal-photos/IMG-20261208-WA0025.jpg',
+    caption: 'Standing together under the glowing green concert stage lights during college fest night.',
+    likes: 35,
+    hypes: 140,
+    reposts: 12
+  },
+  {
+    id: 'py-IMG-20261208-WA0046',
+    title: 'Fest Lawn Crew • Candid',
+    category: 'fest',
+    tagLabel: 'FEST NIGHT • BANSAL',
+    author: 'Nimesh Jain',
+    image: 'assets/bansal-photos/IMG-20261208-WA0046.jpg',
+    caption: 'Sitting on the grass with the squad soaking in the live music and evening vibes.',
+    likes: 35,
+    hypes: 95,
+    reposts: 6
+  },
+  {
+    id: 'py-IMG-20261208-WA0047',
+    title: 'Fest Lawn Crew • Encore',
+    category: 'fest',
+    tagLabel: 'FEST NIGHT • BANSAL',
+    author: 'Nimesh Jain',
+    image: 'assets/bansal-photos/IMG-20261208-WA0047.jpg',
+    caption: 'Another classic frame from the same unforgettable Bansal fest night on the ground.',
+    likes: 35,
+    hypes: 90,
+    reposts: 5
+  },
+  {
+    id: 'py-IMG_20250917_173635',
+    title: 'College Bus Ride Selfie',
+    category: 'bus',
+    tagLabel: 'BUS MEMORIES • SEP 2025',
+    author: 'Nimesh Jain',
+    image: 'assets/bansal-photos/IMG_20250917_173635.jpg',
+    caption: 'Afternoon ride home in Bansal uniform shirts and ties after a long day on campus (17 Sep 2025).',
+    likes: 35,
+    hypes: 115,
+    reposts: 7
+  },
+  {
+    id: 'py-Snapchat-1005369278',
+    title: 'Bus Squad — My Day',
+    category: 'bus',
+    tagLabel: 'SNAPCHAT • BUS RIDE',
+    author: 'Nimesh Jain',
+    image: 'assets/bansal-photos/Snapchat-1005369278.jpg',
+    caption: "Packed college bus, smiling faces, and the '- my day' caption capturing everyday college joy.",
+    likes: 35,
+    hypes: 105,
+    reposts: 6
+  }
+];
 
 const ANIME_CORE_MEMORIES = [
   {
@@ -112,10 +201,20 @@ function saveUserState() {
   localStorage.setItem(STATE_KEY, JSON.stringify(userState));
 }
 
+function loadLocalJson(key, fallback) {
+  try {
+    const val = JSON.parse(localStorage.getItem(key) || 'null');
+    return val ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 let activeFilter = 'all';
-let memories = [...ANIME_CORE_MEMORIES];
+let deletedIds = new Set(loadLocalJson(LOCAL_DELETED_KEY, []));
+let memories = [...loadLocalJson(LOCAL_CUSTOM_KEY, []), ...STATIC_BANSAL_PHOTOS, ...ANIME_CORE_MEMORIES]
+  .filter((m) => !deletedIds.has(m.id));
 let serverReactions = {};
-let deletedIds = new Set();
 let userState = loadUserState();
 
 const memoryGrid = document.getElementById('memory-grid');
@@ -134,6 +233,8 @@ async function fetchPythonPhotos() {
   try {
     const res = await fetch('/api/photos');
     if (!res.ok) return;
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) return;
     const data = await res.json();
     if (data.reactions && typeof data.reactions === 'object') {
       serverReactions = data.reactions;
@@ -147,7 +248,7 @@ async function fetchPythonPhotos() {
       renderMemories();
     }
   } catch {
-    // Fallback gracefully to static memories if opened without Python backend
+    // Fallback gracefully to static memories on Netlify / static hosting
   }
 }
 
@@ -340,6 +441,9 @@ document.addEventListener('click', async (e) => {
     if (kind === 'delete') {
       if (!window.confirm('Delete this memory from your Bansal wall?')) return;
       deletedIds.add(id);
+      localStorage.setItem(LOCAL_DELETED_KEY, JSON.stringify([...deletedIds]));
+      const localCustom = loadLocalJson(LOCAL_CUSTOM_KEY, []).filter((m) => m.id !== id);
+      localStorage.setItem(LOCAL_CUSTOM_KEY, JSON.stringify(localCustom));
       memories = memories.filter((m) => m.id !== id);
       renderMemories();
       try {
@@ -349,7 +453,7 @@ document.addEventListener('click', async (e) => {
           body: JSON.stringify({ id })
         });
       } catch {
-        // Ignore if offline
+        // Ignore on static hosting
       }
       showToast('🗑️ Memory deleted');
       return;
@@ -450,11 +554,17 @@ wallDeleteModeBtn.addEventListener('click', () => {
 
 document.getElementById('wall-restore-btn').addEventListener('click', async () => {
   deletedIds.clear();
+  localStorage.removeItem(LOCAL_DELETED_KEY);
   try {
-    await fetch('/api/restore', { method: 'POST' });
-    await fetchPythonPhotos();
+    const res = await fetch('/api/restore', { method: 'POST' });
+    if (res.ok) {
+      await fetchPythonPhotos();
+    } else {
+      memories = [...loadLocalJson(LOCAL_CUSTOM_KEY, []), ...STATIC_BANSAL_PHOTOS, ...ANIME_CORE_MEMORIES];
+      renderMemories();
+    }
   } catch {
-    memories = [...ANIME_CORE_MEMORIES];
+    memories = [...loadLocalJson(LOCAL_CUSTOM_KEY, []), ...STATIC_BANSAL_PHOTOS, ...ANIME_CORE_MEMORIES];
     renderMemories();
   }
   showToast('↺ Restored default Bansal memories');
@@ -498,6 +608,7 @@ memoryForm.addEventListener('submit', async (e) => {
     }
   }
 
+  let savedToBackend = false;
   try {
     const res = await fetch('/api/upload', {
       method: 'POST',
@@ -505,11 +616,33 @@ memoryForm.addEventListener('submit', async (e) => {
       body: JSON.stringify({ title, category, author, caption, imageData })
     });
     if (res.ok) {
+      savedToBackend = true;
       await fetchPythonPhotos();
-      showToast('✨ Memory saved to Python archive!');
+      showToast('✨ Memory saved to archive!');
     }
   } catch {
-    // Ignore if offline
+    savedToBackend = false;
+  }
+
+  if (!savedToBackend) {
+    const localMem = {
+      id: `local-${Date.now()}`,
+      title,
+      category,
+      tagLabel: `${category.toUpperCase()} • BANSAL`,
+      author,
+      image: imageData || 'assets/anime-campus-hero.jpg',
+      caption,
+      likes: 1,
+      hypes: 10,
+      reposts: 0
+    };
+    const localCustom = loadLocalJson(LOCAL_CUSTOM_KEY, []);
+    localCustom.unshift(localMem);
+    localStorage.setItem(LOCAL_CUSTOM_KEY, JSON.stringify(localCustom));
+    memories = [localMem, ...memories];
+    renderMemories();
+    showToast('✨ Memory saved in browser!');
   }
 
   memoryForm.reset();
